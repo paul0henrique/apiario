@@ -1,0 +1,9 @@
+# Arquivos gerados pelos scripts (recriados ao rodar o passo a passo)
+dados/apiario_tratado.csv
+resultados/
+contratos/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.DS_Store

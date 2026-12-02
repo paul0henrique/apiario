@@ -1,0 +1,12 @@
+{
+  "id": "SLA3",
+  "texto": "Se a tensão da bateria do nó 3 for menor que 3,5 V, registre o status de manutenção da bateria.",
+  "regra": {
+    "node_id": 3,
+    "conectivo": "E",
+    "condicoes": [
+      { "tipo": "limiar", "variavel": "voltage", "operador": "<", "valor": 3.5 }
+    ],
+    "acao": { "evento": "ManutencaoBateria", "notificar_atuador": false }
+  }
+}

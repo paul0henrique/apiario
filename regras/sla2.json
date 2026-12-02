@@ -1,0 +1,13 @@
+{
+  "id": "SLA2",
+  "texto": "Se a temperatura interna da colmeia no nó 3 cair abaixo de 32 °C ou se houver perda de peso superior a 5 kg em menos de 1 hora, registre um alerta de saúde da colônia e notifique o atuador.",
+  "regra": {
+    "node_id": 3,
+    "conectivo": "OU",
+    "condicoes": [
+      { "tipo": "limiar", "variavel": "temperature", "operador": "<", "valor": 32.0 },
+      { "tipo": "variacao", "variavel": "weight", "sentido": "queda", "magnitude": 5.0, "janela_segundos": 3600 }
+    ],
+    "acao": { "evento": "AlertaSaudeColonia", "notificar_atuador": true }
+  }
+}

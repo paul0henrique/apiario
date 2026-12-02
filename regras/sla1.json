@@ -1,0 +1,13 @@
+{
+  "id": "SLA1",
+  "texto": "Se o peso da colmeia no nó 1 for maior que 27,5 kg e a umidade interna estiver entre 60% e 65%, registre o lote como pronto para colheita.",
+  "regra": {
+    "node_id": 1,
+    "conectivo": "E",
+    "condicoes": [
+      { "tipo": "limiar", "variavel": "weight", "operador": ">", "valor": 27.5 },
+      { "tipo": "faixa", "variavel": "humidity", "minimo": 60.0, "maximo": 65.0 }
+    ],
+    "acao": { "evento": "LoteProntoColheita", "notificar_atuador": false }
+  }
+}

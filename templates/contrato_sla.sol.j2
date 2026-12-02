@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: MIT
+// =====================================================================
+// CONTRATO GERADO AUTOMATICAMENTE A PARTIR DE UMA REGRA EM LINGUAGEM NATURAL
+// Não edite este arquivo: altere a regra e gere novamente.
+//
+// Regra     : {{ id_regra }}
+// Descrição : {{ descricao }}
+// Valores físicos em ponto fixo: valor real x {{ escala }} (ex.: 40,25 -> {{ (40.25 * escala) | round | int }}).
+// =====================================================================
+pragma solidity {{ versao_solidity }};
+
+contract {{ nome_contrato }} {
+    // ----- Identificação e proveniência ------------------------------
+    uint256 public constant ESCALA = {{ escala }};
+    uint256 public constant NODE_ID = {{ node_id }};
+    /// keccak256 do texto original da regra (UTF-8)
+    bytes32 public constant HASH_TEXTO = {{ hash_texto }};
+    /// keccak256 da representação intermediária (JSON canônico)
+    bytes32 public constant HASH_REGRA = {{ hash_regra }};
+    /// Única conta autorizada a registrar leituras (quem publicou o contrato)
+    address public immutable operador;
+
+    // ----- Estado ------------------------------------------------------
+    bool public condicaoAtiva;
+    uint256 public ultimoTimestamp;
+    uint256 public totalLeituras;
+    uint256 public totalDisparos;
+{% if variaveis_janela %}
+
+    // ----- Janela deslizante (condições de variação) -------------------
+    uint256 private constant TAM_JANELA = {{ tam_janela }};
+    struct Amostra {
+        uint128 tempo;
+        int128 valor;
+    }
+{% for v in variaveis_janela %}
+    Amostra[TAM_JANELA] private _janela_{{ v }};
+    uint256 private _janelaQtd_{{ v }};
+    uint256 private _janelaPos_{{ v }};
+{% endfor %}
+{% endif %}
+
+    // ----- Eventos -----------------------------------------------------
+    event {{ evento }}(
+        uint256 indexed nodeId,
+        uint256 timestamp,
+        int256 temperature,
+        int256 humidity,
+        int256 weight,
+        int256 voltage
+    );
+    event RegraNormalizada(uint256 indexed nodeId, uint256 timestamp);
+{% if notificar_atuador %}
+    event NotificacaoAtuador(uint256 indexed nodeId, uint256 timestamp, string acao);
+{% endif %}
+
+    constructor() {
+        operador = msg.sender;
+    }
+
+    /// Registra uma leitura do nó e avalia a regra.
+    /// Valores em ponto fixo (x ESCALA); timestamp em segundos Unix.
+    function registrarLeitura(
+        uint256 nodeId,
+        uint256 timestamp,
+        int256 temperature,
+        int256 humidity,
+        int256 weight,
+        int256 voltage
+    ) external {
+        require(msg.sender == operador, "apenas o operador");
+        require(nodeId == NODE_ID, "no invalido");
+        require(timestamp > ultimoTimestamp, "timestamp fora de ordem");
+        ultimoTimestamp = timestamp;
+        totalLeituras += 1;
+
+{% for c in condicoes %}
+        // {{ c.descricao }}
+        bool c{{ loop.index0 }} = {{ c.expressao }};
+{% endfor %}
+{% for v in variaveis_janela %}
+        _inserirJanela_{{ v }}(timestamp, {{ v }});
+{% endfor %}
+
+        bool satisfeita = {{ expressao_final }};
+
+        if (satisfeita && !condicaoAtiva) {
+            condicaoAtiva = true;
+            totalDisparos += 1;
+            emit {{ evento }}(nodeId, timestamp, temperature, humidity, weight, voltage);
+{% if notificar_atuador %}
+            emit NotificacaoAtuador(nodeId, timestamp, "{{ evento }}");
+{% endif %}
+        } else if (!satisfeita && condicaoAtiva) {
+            condicaoAtiva = false;
+            emit RegraNormalizada(nodeId, timestamp);
+        }
+    }
+{% for v in variaveis_janela %}
+
+    // ----- Janela de {{ v }} ----------------------------------------------
+    function _maximoJanela_{{ v }}(uint256 agora, int256 atual, uint256 janela) private view returns (int256 m) {
+        m = atual;
+        uint256 qtd = _janelaQtd_{{ v }};
+        for (uint256 i = 0; i < qtd; i++) {
+            Amostra memory a = _janela_{{ v }}[i];
+            if (uint256(a.tempo) + janela > agora && int256(a.valor) > m) {
+                m = int256(a.valor);
+            }
+        }
+    }
+
+    function _minimoJanela_{{ v }}(uint256 agora, int256 atual, uint256 janela) private view returns (int256 m) {
+        m = atual;
+        uint256 qtd = _janelaQtd_{{ v }};
+        for (uint256 i = 0; i < qtd; i++) {
+            Amostra memory a = _janela_{{ v }}[i];
+            if (uint256(a.tempo) + janela > agora && int256(a.valor) < m) {
+                m = int256(a.valor);
+            }
+        }
+    }
+
+    function _inserirJanela_{{ v }}(uint256 agora, int256 valor) private {
+        uint256 pos = _janelaPos_{{ v }};
+        _janela_{{ v }}[pos] = Amostra(uint128(agora), int128(valor));
+        _janelaPos_{{ v }} = (pos + 1) % TAM_JANELA;
+        if (_janelaQtd_{{ v }} < TAM_JANELA) {
+            _janelaQtd_{{ v }} += 1;
+        }
+    }
+{% endfor %}
+}

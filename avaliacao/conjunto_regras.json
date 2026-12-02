@@ -1,0 +1,646 @@
+{
+  "descricao": "Conjunto de avaliação da extração semântica (Fase 5). 'esperado' é a representação intermediária correta, anotada manualmente. O nome do evento é informativo e não entra na métrica de acerto exato.",
+  "versao": 1,
+  "itens": [
+    {
+      "id": "R01",
+      "categoria": "parafrase_sla1",
+      "texto": "Se o peso da colmeia no nó 1 for maior que 27,5 kg e a umidade interna estiver entre 60% e 65%, registre o lote como pronto para colheita.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": ">",
+            "valor": 27.5
+          },
+          {
+            "tipo": "faixa",
+            "variavel": "humidity",
+            "minimo": 60.0,
+            "maximo": 65.0
+          }
+        ],
+        "acao": {
+          "evento": "LoteProntoColheita",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "categoria": "parafrase_sla1",
+      "texto": "Registre o lote como pronto para colheita quando a colmeia do nó 1 pesar mais de 27,5 kg e a umidade interna estiver na faixa de 60 a 65%.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": ">",
+            "valor": 27.5
+          },
+          {
+            "tipo": "faixa",
+            "variavel": "humidity",
+            "minimo": 60.0,
+            "maximo": 65.0
+          }
+        ],
+        "acao": {
+          "evento": "LoteProntoColheita",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "categoria": "parafrase_sla1",
+      "texto": "No nó 1: peso acima de 27.5 kg com umidade entre 60 e 65 por cento indica lote pronto para colheita; registre isso.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": ">",
+            "valor": 27.5
+          },
+          {
+            "tipo": "faixa",
+            "variavel": "humidity",
+            "minimo": 60.0,
+            "maximo": 65.0
+          }
+        ],
+        "acao": {
+          "evento": "LoteProntoColheita",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "categoria": "parafrase_sla1",
+      "texto": "Quero que o contrato marque o lote como apto para colheita se, na colmeia 1, o peso superar 27,5 quilos e a umidade relativa estiver entre 60% e 65%.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": ">",
+            "valor": 27.5
+          },
+          {
+            "tipo": "faixa",
+            "variavel": "humidity",
+            "minimo": 60.0,
+            "maximo": 65.0
+          }
+        ],
+        "acao": {
+          "evento": "LoteProntoColheita",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "categoria": "parafrase_sla2",
+      "texto": "Se a temperatura interna da colmeia no nó 3 cair abaixo de 32 °C ou se houver perda de peso superior a 5 kg em menos de 1 hora, registre um alerta de saúde da colônia e notifique o atuador.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 32.0
+          },
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 5.0,
+            "janela_segundos": 3600
+          }
+        ],
+        "acao": {
+          "evento": "AlertaSaudeColonia",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "categoria": "parafrase_sla2",
+      "texto": "Gere um alerta de saúde da colônia e acione o atuador caso a colmeia do nó 3 apresente temperatura interna menor que 32 graus ou perca mais de 5 kg em menos de uma hora.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 32.0
+          },
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 5.0,
+            "janela_segundos": 3600
+          }
+        ],
+        "acao": {
+          "evento": "AlertaSaudeColonia",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "categoria": "parafrase_sla2",
+      "texto": "Para o nó 3, considere a colônia em risco se a temperatura cair para menos de 32 °C ou se o peso diminuir mais de 5 kg dentro de 60 minutos; nesse caso, registre um alerta e notifique o atuador.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 32.0
+          },
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 5.0,
+            "janela_segundos": 3600
+          }
+        ],
+        "acao": {
+          "evento": "AlertaSaudeColonia",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "categoria": "parafrase_sla2",
+      "texto": "Alerta de saúde da colônia no nó 3, com notificação ao atuador: temperatura interna inferior a 32 °C ou queda de peso maior que 5 kg em 1 hora.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 32.0
+          },
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 5.0,
+            "janela_segundos": 3600
+          }
+        ],
+        "acao": {
+          "evento": "AlertaSaudeColonia",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "categoria": "parafrase_sla3",
+      "texto": "Se a tensão da bateria do nó 3 for menor que 3,5 V, registre o status de manutenção da bateria.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "voltage",
+            "operador": "<",
+            "valor": 3.5
+          }
+        ],
+        "acao": {
+          "evento": "ManutencaoBateria",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "categoria": "parafrase_sla3",
+      "texto": "Quando a bateria do nó 3 estiver abaixo de 3,5 volts, registre manutenção de bateria.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "voltage",
+            "operador": "<",
+            "valor": 3.5
+          }
+        ],
+        "acao": {
+          "evento": "ManutencaoBateria",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "categoria": "parafrase_sla3",
+      "texto": "Registre a necessidade de manutenção da bateria se a tensão medida no nó 3 for inferior a 3.5 V.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "voltage",
+            "operador": "<",
+            "valor": 3.5
+          }
+        ],
+        "acao": {
+          "evento": "ManutencaoBateria",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "categoria": "parafrase_sla3",
+      "texto": "Tensão do nó 3 menor que 3,5 V: registrar status de manutenção da bateria.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "voltage",
+            "operador": "<",
+            "valor": 3.5
+          }
+        ],
+        "acao": {
+          "evento": "ManutencaoBateria",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "categoria": "nova_regra",
+      "texto": "Se a temperatura interna do nó 2 for maior ou igual a 37 °C, registre estresse térmico.",
+      "esperado": {
+        "node_id": 2,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": ">=",
+            "valor": 37.0
+          }
+        ],
+        "acao": {
+          "evento": "EstresseTermico",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "categoria": "nova_regra",
+      "texto": "Se o peso do nó 2 cair mais de 3 kg em 30 minutos, registre possível enxameação e notifique o atuador.",
+      "esperado": {
+        "node_id": 2,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 3.0,
+            "janela_segundos": 1800
+          }
+        ],
+        "acao": {
+          "evento": "PossivelEnxameacao",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "categoria": "nova_regra",
+      "texto": "Caso a umidade interna do nó 1 esteja entre 70% e 85%, registre umidade elevada.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "faixa",
+            "variavel": "humidity",
+            "minimo": 70.0,
+            "maximo": 85.0
+          }
+        ],
+        "acao": {
+          "evento": "UmidadeElevada",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "categoria": "nova_regra",
+      "texto": "Se no nó 3 a temperatura estiver acima de 36 °C e a umidade abaixo de 55%, registre risco de desidratação da cria.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": ">",
+            "valor": 36.0
+          },
+          {
+            "tipo": "limiar",
+            "variavel": "humidity",
+            "operador": "<",
+            "valor": 55.0
+          }
+        ],
+        "acao": {
+          "evento": "RiscoDesidratacaoCria",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "categoria": "nova_regra",
+      "texto": "Se o peso da colmeia do nó 1 aumentar mais de 1,5 kg em 2 horas, registre fluxo de néctar.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "aumento",
+            "magnitude": 1.5,
+            "janela_segundos": 7200
+          }
+        ],
+        "acao": {
+          "evento": "FluxoNectar",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "categoria": "nova_regra",
+      "texto": "Se a tensão do nó 2 for menor ou igual a 3,3 V ou a temperatura interna for menor que 30 °C, registre falha no nó e acione o atuador.",
+      "esperado": {
+        "node_id": 2,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "voltage",
+            "operador": "<=",
+            "valor": 3.3
+          },
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 30.0
+          }
+        ],
+        "acao": {
+          "evento": "FalhaNo",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R19",
+      "categoria": "nova_regra",
+      "texto": "Registre colheita concluída quando o peso do nó 3 for inferior a 45 kg.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": "<",
+            "valor": 45.0
+          }
+        ],
+        "acao": {
+          "evento": "ColheitaConcluida",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "categoria": "nova_regra",
+      "texto": "Se a temperatura do nó 1 ficar entre 33 e 37 graus e o peso for superior a 26 kg, registre colônia estável.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "faixa",
+            "variavel": "temperature",
+            "minimo": 33.0,
+            "maximo": 37.0
+          },
+          {
+            "tipo": "limiar",
+            "variavel": "weight",
+            "operador": ">",
+            "valor": 26.0
+          }
+        ],
+        "acao": {
+          "evento": "ColoniaEstavel",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R21",
+      "categoria": "nova_regra",
+      "texto": "Se no nó 2 o peso cair mais de 2 kg em meia hora ou a umidade ultrapassar 80%, registre anomalia e notifique o atuador.",
+      "esperado": {
+        "node_id": 2,
+        "conectivo": "OU",
+        "condicoes": [
+          {
+            "tipo": "variacao",
+            "variavel": "weight",
+            "sentido": "queda",
+            "magnitude": 2.0,
+            "janela_segundos": 1800
+          },
+          {
+            "tipo": "limiar",
+            "variavel": "humidity",
+            "operador": ">",
+            "valor": 80.0
+          }
+        ],
+        "acao": {
+          "evento": "Anomalia",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R22",
+      "categoria": "nova_regra",
+      "texto": "Acione o atuador e registre alerta de frio se a temperatura interna do nó 4 for menor que 25 °C.",
+      "esperado": {
+        "node_id": 4,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "limiar",
+            "variavel": "temperature",
+            "operador": "<",
+            "valor": 25.0
+          }
+        ],
+        "acao": {
+          "evento": "AlertaFrio",
+          "notificar_atuador": true
+        }
+      }
+    },
+    {
+      "id": "R23",
+      "categoria": "nova_regra",
+      "texto": "Se a tensão da bateria do nó 1 estiver entre 3,0 V e 3,4 V, registre bateria fraca.",
+      "esperado": {
+        "node_id": 1,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "faixa",
+            "variavel": "voltage",
+            "minimo": 3.0,
+            "maximo": 3.4
+          }
+        ],
+        "acao": {
+          "evento": "BateriaFraca",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R24",
+      "categoria": "nova_regra",
+      "texto": "Se a umidade interna do nó 3 aumentar mais de 10% em 1 hora, registre condensação.",
+      "esperado": {
+        "node_id": 3,
+        "conectivo": "E",
+        "condicoes": [
+          {
+            "tipo": "variacao",
+            "variavel": "humidity",
+            "sentido": "aumento",
+            "magnitude": 10.0,
+            "janela_segundos": 3600
+          }
+        ],
+        "acao": {
+          "evento": "Condensacao",
+          "notificar_atuador": false
+        }
+      }
+    },
+    {
+      "id": "R25",
+      "categoria": "fora_de_escopo",
+      "texto": "Se a temperatura externa do nó 1 passar de 40 °C, registre calor extremo.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R26",
+      "categoria": "fora_de_escopo",
+      "texto": "Se a média de peso do nó 2 na última semana for maior que 45 kg, registre boa produção.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R27",
+      "categoria": "fora_de_escopo",
+      "texto": "Todos os dias às 6h, registre o peso do nó 3.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R28",
+      "categoria": "fora_de_escopo",
+      "texto": "Se a temperatura interna do nó 1 for maior que a temperatura externa, registre gradiente normal.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R29",
+      "categoria": "fora_de_escopo",
+      "texto": "Se o peso do nó 1 for maior que o peso do nó 2, registre que a colmeia 1 está mais produtiva.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R30",
+      "categoria": "fora_de_escopo",
+      "texto": "Se a temperatura do nó 3 ficar abaixo de 32 °C por mais de duas horas seguidas, registre alerta.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    },
+    {
+      "id": "R31",
+      "categoria": "fora_de_escopo",
+      "texto": "Envie um e-mail ao apicultor quando o preço do mel subir.",
+      "esperado": {
+        "fora_de_escopo": true
+      }
+    }
+  ]
+}

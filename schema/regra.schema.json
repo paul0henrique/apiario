@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ppgcc.ifce.edu.br/poc-apiario/regra.schema.json",
+  "title": "Representação intermediária de uma regra operacional IoT",
+  "description": "Saída esperada do módulo de extração semântica (LLM). Ou é uma regra completa, ou uma marcação de que a regra está fora do escopo suportado.",
+  "oneOf": [
+    { "$ref": "#/$defs/regra" },
+    { "$ref": "#/$defs/fora_de_escopo" }
+  ],
+  "$defs": {
+    "regra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "conectivo", "condicoes", "acao"],
+      "properties": {
+        "node_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Nó sensor ao qual a regra se aplica."
+        },
+        "conectivo": {
+          "enum": ["E", "OU"],
+          "description": "Como as condições são combinadas. Com uma única condição, use \"E\"."
+        },
+        "condicoes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/condicao" }
+        },
+        "acao": { "$ref": "#/$defs/acao" }
+      }
+    },
+    "condicao": {
+      "oneOf": [
+        { "$ref": "#/$defs/limiar" },
+        { "$ref": "#/$defs/faixa" },
+        { "$ref": "#/$defs/variacao" }
+      ]
+    },
+    "variavel": {
+      "enum": ["temperature", "humidity", "weight", "voltage"],
+      "description": "temperature (°C, interna), humidity (% UR, interna), weight (kg), voltage (V)."
+    },
+    "limiar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "variavel", "operador", "valor"],
+      "properties": {
+        "tipo": { "const": "limiar" },
+        "variavel": { "$ref": "#/$defs/variavel" },
+        "operador": { "enum": ["<", "<=", ">", ">=", "=="] },
+        "valor": { "type": "number" }
+      }
+    },
+    "faixa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "variavel", "minimo", "maximo"],
+      "description": "Verdadeira quando minimo <= valor <= maximo (limites inclusivos).",
+      "properties": {
+        "tipo": { "const": "faixa" },
+        "variavel": { "$ref": "#/$defs/variavel" },
+        "minimo": { "type": "number" },
+        "maximo": { "type": "number" }
+      }
+    },
+    "variacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "variavel", "sentido", "magnitude", "janela_segundos"],
+      "description": "Queda: (maior valor na janela) - (valor atual) > magnitude. Aumento: (valor atual) - (menor valor na janela) > magnitude. A janela contém a leitura atual e as anteriores do mesmo nó com instante > atual - janela_segundos.",
+      "properties": {
+        "tipo": { "const": "variacao" },
+        "variavel": { "$ref": "#/$defs/variavel" },
+        "sentido": { "enum": ["queda", "aumento"] },
+        "magnitude": { "type": "number", "exclusiveMinimum": 0 },
+        "janela_segundos": { "type": "integer", "minimum": 60, "maximum": 86400 }
+      }
+    },
+    "acao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evento", "notificar_atuador"],
+      "properties": {
+        "evento": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]{2,39}$",
+          "description": "Nome do evento registrado no contrato, em PascalCase e sem acentos (ex.: LoteProntoColheita)."
+        },
+        "notificar_atuador": { "type": "boolean" }
+      }
+    },
+    "fora_de_escopo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fora_de_escopo"],
+      "properties": {
+        "fora_de_escopo": { "const": true },
+        "motivo": { "type": "string" }
+      }
+    }
+  }
+}
