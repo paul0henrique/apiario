@@ -1,6 +1,6 @@
 # PoC — Gerador de contratos inteligentes a partir de regras em linguagem natural (apiário IoT)
 
-Prova de conceito das disciplinas de Internet das Coisas e Redes de Próxima Geração (PPGCC/IFCE).
+Prova de conceito das disciplinas de Internet das Coisas (Prof. Dr. Antonio Rafael Braga) e Redes de Próxima Geração (Profa. Dra. Carina Teixeira de Oliveira) (PPGCC/IFCE).
 Este pacote cobre as **Fases 1 a 6**: base de dados, representação intermediária (JSON), geração/compilação dos contratos, publicação + ingestão da telemetria + conferência com o gabarito, extração das regras em português com um LLM e a interface web.
 
 Para executar e obter as saídas, siga o `PASSO_A_PASSO.md`.
